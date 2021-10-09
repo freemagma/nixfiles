@@ -37,7 +37,9 @@
 # };
 
 { pkgs, ... }:
-with pkgs; {
+with pkgs; 
+
+{
   home.file.".doom.d" = {
     source = ./doom;
     recursive = true;
