@@ -9,6 +9,7 @@ in
     pavucontrol
 
     # apps
+    tts-mod-vault
     firefox
     google-chrome
     libreoffice
@@ -27,7 +28,7 @@ in
     cubiomes-viewer
     desmume
     mypkgs.crossfire
-    mypkgs.ingrid
+    # mypkgs.ingrid
     # suyu.packages.${system}.suyu
 
     # cmdline tools
