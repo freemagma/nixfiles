@@ -1,4 +1,4 @@
-{ pkgs, system, inputs, ... }:
+{ pkgs, system, machine, inputs, ... }:
 
 let
   mypkgs = inputs.self.packages.${system};
@@ -32,7 +32,7 @@ in
     # suyu.packages.${system}.suyu
 
     # cmdline tools
-    nvtopPackages.nvidia
+    nvtopPackages.${machine.gpu}
     unar
     zathura
     ripgrep

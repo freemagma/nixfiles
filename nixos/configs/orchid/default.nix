@@ -6,6 +6,7 @@ self.lib.makeSystem {
   machine = {
     netInterface = "wlan0";
     hasBattery = true;
+    gpu = "intel";
   };
 
   modules = [

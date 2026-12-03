@@ -19,7 +19,11 @@
 , systemd
 , libglvnd
 , vulkan-loader
-, xorg
+, libxcb
+, libxcomposite
+, libxdamage
+, libxfixes
+, libxrandr
 }:
 
 stdenv.mkDerivation {
@@ -29,7 +33,7 @@ stdenv.mkDerivation {
   src = fetchurl {
     name = "ingrid.tar.gz";
     url = "https://releases.ingrid.cx/download/tar";
-    sha256 = "sha256-J9rWzrF0yNm4xVuyjBx1bBTp1s36jZvNwSCI5BcKAR8=";
+    sha256 = "sha256-I6aVVhRk3GAGGBGmhC1D2VzfPNUmwzwvF0oPStuNgtE=";
   };
 
   nativeBuildInputs = [
@@ -57,11 +61,11 @@ stdenv.mkDerivation {
     systemd
     libglvnd
     vulkan-loader
-    xorg.libxcb
-    xorg.libXcomposite
-    xorg.libXdamage
-    xorg.libXfixes
-    xorg.libXrandr
+    libxcb
+    libxcomposite
+    libxdamage
+    libxfixes
+    libxrandr
   ];
 
   installPhase = ''

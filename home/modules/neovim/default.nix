@@ -30,8 +30,8 @@ in
     java-language-server
 
     # javascript 
-    nodePackages.vscode-langservers-extracted
-    nodePackages.prettier
+    vscode-langservers-extracted
+    prettier
   ];
 
   xdg.configFile."nvim/lua/lib" = {

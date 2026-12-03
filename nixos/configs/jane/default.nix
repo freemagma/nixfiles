@@ -6,6 +6,7 @@ self.lib.makeSystem {
   machine = {
     netInterface = "wlp4s0";
     hasBattery = false;
+    gpu = "nvidia";
   };
 
   modules = [
