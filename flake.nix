@@ -21,7 +21,6 @@
     {
       nixosConfigurations = {
         jane = import ./nixos/configs/jane inputs;
-        orchid = import ./nixos/configs/orchid inputs;
         aesther = import ./nixos/configs/aesther inputs;
       };
 
