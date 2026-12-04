@@ -6,9 +6,6 @@
     enable = true;
     package = pkgs.i3lock-color;
   };
-  security.pam.services.i3lock.fprintAuth = false;
-  security.pam.services.i3lock-color.fprintAuth = false;
-
   services.xserver = {
     enable = true;
     xkb.layout = "us";
