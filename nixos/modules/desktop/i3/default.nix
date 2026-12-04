@@ -2,10 +2,13 @@
 
 {
   services.displayManager.defaultSession = "xfce+i3";
+  services.libinput.touchpad.naturalScrolling = true;
   programs.i3lock = {
     enable = true;
     package = pkgs.i3lock-color;
   };
+  security.pam.services.i3lock.rules.auth.fprintd.order = 11750;
+  security.pam.services.i3lock-color.rules.auth.fprintd.order = 11750;
   services.xserver = {
     enable = true;
     xkb.layout = "us";
