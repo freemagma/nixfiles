@@ -2,8 +2,12 @@
 
 {
   services.displayManager.defaultSession = "xfce+i3";
-  programs.i3lock.enable = true;
+  programs.i3lock = {
+    enable = true;
+    package = pkgs.i3lock-color;
+  };
   security.pam.services.i3lock.fprintAuth = false;
+  security.pam.services.i3lock-color.fprintAuth = false;
 
   services.xserver = {
     enable = true;

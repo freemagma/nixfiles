@@ -1,8 +1,43 @@
-{ pkgs, style, config, username, ... }:
+{ pkgs, style, config, username, inputs, ... }:
 
 let
+  lockArgs = with style.color;
+    let c = color: alpha: "${builtins.substring 1 6 color}${alpha}"; in
+    builtins.concatStringsSep " " [
+      "--image ${inputs.self}/wallpapers/ghostly_gate_2560x1440.jpg"
+      "--fill"
+      "--clock"
+      "--indicator"
+      "--time-str '%H:%M'"
+      "--date-str '%Y-%m-%d'"
+      "--time-font 'Fira Code Nerd Font'"
+      "--date-font 'Fira Code Nerd Font'"
+      "--verif-font 'Fira Code Nerd Font'"
+      "--wrong-font 'Fira Code Nerd Font'"
+      "--time-size 36"
+      "--date-size 14"
+      "--radius 110"
+      "--ring-width 6"
+      "--inside-color ${c base "bb"}"
+      "--ring-color ${c lavender "ff"}"
+      "--line-uses-inside"
+      "--separator-color 00000000"
+      "--keyhl-color ${c green "ff"}"
+      "--bshl-color ${c peach "ff"}"
+      "--insidever-color ${c base "bb"}"
+      "--ringver-color ${c blue "ff"}"
+      "--insidewrong-color ${c base "bb"}"
+      "--ringwrong-color ${c red "ff"}"
+      "--time-color ${c text "ff"}"
+      "--date-color ${c subtext0 "ff"}"
+      "--verif-color ${c text "ff"}"
+      "--wrong-color ${c red "ff"}"
+      "--verif-text ''"
+      "--wrong-text ''"
+      "--noinput-text ''"
+    ];
   lock = pkgs.writeShellScript "lock" ''
-    i3lock -n -c 24273a &
+    i3lock-color -n ${lockArgs} &
     lock=$!
     if command -v fprintd-verify > /dev/null; then
       (
