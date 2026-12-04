@@ -45,11 +45,32 @@ in
     vimAlias = true;
 
     withPython3 = true;
+    withRuby = false;
 
     plugins = with pkgs.vimPlugins; [
       # general
       which-key-nvim
-      nvim-treesitter
+      (nvim-treesitter.withPlugins (p: with p; [
+        c
+        bibtex
+        cmake
+        cpp
+        css
+        dockerfile
+        elixir
+        html
+        javascript
+        json
+        latex
+        make
+        nix
+        python
+        scss
+        toml
+        typescript
+        yaml
+        zig
+      ]))
       lightspeed-nvim
       vim-surround
       direnv-vim

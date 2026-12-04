@@ -9,7 +9,6 @@ rec {
   resetwifi = addPkg ./resetwifi.nix;
   resetblue = addPkg ./resetblue.nix;
   em = addPkg ./em.nix;
-  gtvpn = addPkg ./gtvpn.nix;
 
   bundles.all = {
     imports = [
@@ -18,7 +17,6 @@ rec {
       resetwifi
       resetblue
       em
-      gtvpn
     ];
   };
 }

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, machine, ... }:
 {
   # command-not-found
   programs.command-not-found.enable = false;
@@ -11,6 +11,8 @@
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
+    extraPackages =
+      lib.optionals (machine.gpu == "intel") [ pkgs.intel-media-driver ];
   };
 
   # Sound
@@ -31,17 +33,6 @@
     alsa.support32Bit = true;
     pulse.enable = true;
   };
-  services.pipewire.wireplumber.configPackages = [
-    (pkgs.writeTextDir "share/wireplumber/bluetooth.lua.d/51-bluez-config.lua" ''
-      		bluez_monitor.properties = {
-      			["bluez5.enable-sbc-xq"] = true,
-      			["bluez5.enable-msbc"] = true,
-      			["bluez5.enable-hw-volume"] = true,
-      			["bluez5.headset-roles"] = "[ hsp_hs hsp_ag hfp_hf hfp_ag ]"
-      		}
-      	'')
-  ];
-
 
   # Scanner
   hardware.sane.enable = true;

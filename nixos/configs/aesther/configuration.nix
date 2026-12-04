@@ -11,6 +11,13 @@
 
   services.fprintd.enable = true;
   services.fwupd.enable = true;
+  services.power-profiles-daemon.enable = true;
+
+  services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+  systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
+  home-manager.users.cgunn.xfconf.settings.xfce4-power-manager = {
+    "xfce4-power-manager/logind-handle-lid-switch" = true;
+  };
 
   system.stateVersion = "26.05";
 }

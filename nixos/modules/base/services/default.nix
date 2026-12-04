@@ -1,9 +1,6 @@
 { pkgs, ... }:
 
 {
-  # udev
-  services.udev.packages = [ pkgs.qmk-udev-rules ];
-
   # CUPS
   services.printing.enable = true;
   services.printing.drivers = [ pkgs.hplip ];
@@ -17,6 +14,7 @@
 
   # Docker
   virtualisation.docker.enable = true;
+  virtualisation.docker.enableOnBoot = false;
   virtualisation.docker.package = pkgs.docker_29;
 
   # mullvad

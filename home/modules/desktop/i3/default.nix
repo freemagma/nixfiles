@@ -167,11 +167,6 @@
           always = true;
           notification = false;
         }
-        {
-          command = "rm -f ${config.xdg.configHome}/autostart/teams.desktop";
-          always = true;
-          notification = false;
-        }
       ];
     };
     extraConfig = ''
@@ -183,6 +178,16 @@
   services.picom = {
     enable = true;
     backend = "xrender";
+  };
+
+  xfconf.settings.xfce4-session = {
+    "sessions/Failsafe/Count" = 2;
+    "sessions/Failsafe/Client0_Command" = [ "xfsettingsd" ];
+    "sessions/Failsafe/Client0_Priority" = 20;
+    "sessions/Failsafe/Client0_PerScreen" = false;
+    "sessions/Failsafe/Client1_Command" = [ "Thunar" "--daemon" ];
+    "sessions/Failsafe/Client1_Priority" = 30;
+    "sessions/Failsafe/Client1_PerScreen" = false;
   };
 
   xdg.configFile."xfce4/helpers.rc" = {
@@ -202,5 +207,6 @@
       package = pkgs.catppuccin-gtk;
       name = "catppuccin-gtk";
     };
+    gtk4.theme = config.gtk.theme;
   };
 }
