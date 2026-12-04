@@ -9,16 +9,6 @@
     "/dev/disk/by-uuid/bbf5c190-8ca7-4824-bb9b-2cf4ea6f1211";
   boot.resumeDevice = "/dev/mapper/vg-swap";
 
-  services.displayManager.autoLogin = {
-    enable = true;
-    user = "cgunn";
-  };
-
-  services.fprintd.enable = true;
-  powerManagement.resumeCommands = ''
-    ${pkgs.systemd}/bin/systemctl try-restart fprintd.service
-  '';
-  services.fwupd.enable = true;
   services.power-profiles-daemon.enable = true;
   systemd.services.charge-threshold = {
     wantedBy = [ "multi-user.target" ];
@@ -34,9 +24,13 @@
 
   services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
   systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
-  home-manager.users.cgunn.xfconf.settings.xfce4-power-manager = {
-    "xfce4-power-manager/logind-handle-lid-switch" = true;
-  };
+  home-manager.sharedModules = [{
+    xfconf.settings.xfce4-power-manager = {
+      "xfce4-power-manager/logind-handle-lid-switch" = true;
+    };
+  }];
+
+  services.libinput.touchpad.naturalScrolling = true;
 
   system.stateVersion = "26.05";
 }

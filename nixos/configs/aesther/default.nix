@@ -5,8 +5,10 @@ self.lib.makeSystem {
 
   machine = {
     netInterface = "wlp0s20f3";
-    hasBattery = true;
+    isLaptop = true;
     gpu = "intel";
+    fingerprint = true;
+    autoLogin = "cgunn";
   };
 
   modules = [

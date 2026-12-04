@@ -5,8 +5,10 @@ self.lib.makeSystem {
 
   machine = {
     netInterface = "wlp4s0";
-    hasBattery = false;
+    isLaptop = false;
     gpu = "nvidia";
+    fingerprint = false;
+    autoLogin = null;
   };
 
   modules = [
@@ -17,7 +19,6 @@ self.lib.makeSystem {
 
   ] ++ (with self.nixosModules; [
     base
-    nvidia
     desktop.i3
 
     overlays.conda

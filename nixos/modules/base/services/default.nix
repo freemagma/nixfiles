@@ -23,4 +23,6 @@
 
   # usbmuxd
   services.usbmuxd.enable = true;
+
+  services.fwupd.enable = true;
 }

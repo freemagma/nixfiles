@@ -1,14 +1,19 @@
-{ pkgs, inputs, ... }:
+{ pkgs, lib, machine, inputs, ... }:
 
 {
   services.displayManager.defaultSession = "xfce+i3";
-  services.libinput.touchpad.naturalScrolling = true;
+  services.displayManager.autoLogin = lib.mkIf (machine.autoLogin != null) {
+    enable = true;
+    user = machine.autoLogin;
+  };
   programs.i3lock = {
     enable = true;
     package = pkgs.i3lock-color;
   };
-  security.pam.services.i3lock.fprintAuth = false;
-  security.pam.services.i3lock-color.fprintAuth = false;
+  security.pam.services = lib.mkIf machine.fingerprint {
+    i3lock.fprintAuth = false;
+    i3lock-color.fprintAuth = false;
+  };
   services.xserver = {
     enable = true;
     xkb.layout = "us";

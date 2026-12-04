@@ -1,4 +1,4 @@
-{ pkgs, style, config, username, inputs, ... }:
+{ pkgs, lib, style, config, username, machine, inputs, ... }:
 
 let
   lockArgs = with style.color;
@@ -39,7 +39,7 @@ let
   lock = pkgs.writeShellScript "lock" ''
     i3lock-color -n ${lockArgs} &
     lock=$!
-    if command -v fprintd-verify > /dev/null; then
+    ${lib.optionalString machine.fingerprint ''
       (
         while kill -0 $lock 2> /dev/null; do
           if fprintd-verify 2> /dev/null | grep -q verify-match; then
@@ -48,9 +48,11 @@ let
           sleep 1
         done
       ) &
-    fi
+    ''}
     wait $lock
-    pkill -u "$USER" -x fprintd-verify
+    ${lib.optionalString machine.fingerprint ''
+      pkill -u "$USER" -x fprintd-verify
+    ''}
   '';
 in
 {

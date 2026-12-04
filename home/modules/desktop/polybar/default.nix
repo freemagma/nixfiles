@@ -46,7 +46,7 @@
         modules-left = "i3";
         # modules-center = "title";
         modules-right =
-          if machine.hasBattery then
+          if machine.isLaptop then
             "battery ${network} date"
           else
             "${network} date";

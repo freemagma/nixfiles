@@ -10,7 +10,6 @@ in
 
     # apps
     tts-mod-vault
-    firefox
     google-chrome
     libreoffice
     spotify
@@ -22,7 +21,6 @@ in
     inkscape
     zoom-us
     mpv
-    mullvad-vpn
     mgba
     prismlauncher
     cubiomes-viewer
