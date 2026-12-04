@@ -1,4 +1,5 @@
 .claude/
+result
 *.hi
 *.errors
 *.o
