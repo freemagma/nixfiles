@@ -180,8 +180,13 @@
     backend = "xrender";
   };
 
+  xfconf.settings.xfce4-power-manager = {
+    "xfce4-power-manager/lock-screen-suspend-hibernate" = false;
+  };
+
   xfconf.settings.xfce4-session = {
-    "general/LockCommand" = "loginctl lock-session";
+    "general/LockCommand" = "";
+    "shutdown/LockScreen" = false;
     "sessions/Failsafe/Count" = 2;
     "sessions/Failsafe/Client0_Command" = [ "xfsettingsd" ];
     "sessions/Failsafe/Client0_Priority" = 20;

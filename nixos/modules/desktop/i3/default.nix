@@ -3,12 +3,6 @@
 {
   services.displayManager.defaultSession = "xfce+i3";
 
-  programs.i3lock.enable = true;
-  programs.xss-lock = {
-    enable = true;
-    lockerCommand = "${pkgs.i3lock}/bin/i3lock -c 24273a";
-  };
-
   services.xserver = {
     enable = true;
     xkb.layout = "us";
