@@ -15,6 +15,9 @@
   };
 
   services.fprintd.enable = true;
+  powerManagement.resumeCommands = ''
+    ${pkgs.systemd}/bin/systemctl try-restart fprintd.service
+  '';
   services.fwupd.enable = true;
   services.power-profiles-daemon.enable = true;
 
