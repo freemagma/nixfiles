@@ -20,6 +20,9 @@
   '';
   services.fwupd.enable = true;
   services.power-profiles-daemon.enable = true;
+  services.udev.extraRules = ''
+    SUBSYSTEM=="power_supply", KERNEL=="BAT0", ATTR{charge_control_end_threshold}="80"
+  '';
 
   services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
   systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
