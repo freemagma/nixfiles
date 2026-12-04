@@ -7,8 +7,8 @@
     enable = true;
     package = pkgs.i3lock-color;
   };
-  security.pam.services.i3lock.rules.auth.fprintd.order = 11750;
-  security.pam.services.i3lock-color.rules.auth.fprintd.order = 11750;
+  security.pam.services.i3lock.fprintAuth = false;
+  security.pam.services.i3lock-color.fprintAuth = false;
   services.xserver = {
     enable = true;
     xkb.layout = "us";

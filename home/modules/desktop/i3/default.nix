@@ -36,6 +36,22 @@ let
       "--wrong-text ''"
       "--noinput-text ''"
     ];
+  lock = pkgs.writeShellScript "lock" ''
+    i3lock-color -n ${lockArgs} &
+    lock=$!
+    if command -v fprintd-verify > /dev/null; then
+      (
+        while kill -0 $lock 2> /dev/null; do
+          if fprintd-verify 2> /dev/null | grep -q verify-match; then
+            kill $lock
+          fi
+          sleep 1
+        done
+      ) &
+    fi
+    wait $lock
+    pkill -u "$USER" -x fprintd-verify
+  '';
 in
 {
   home.packages = with pkgs; [
@@ -133,7 +149,7 @@ in
         "${modifier}+Shift+e" = "reload";
         "${modifier}+Shift+Ctrl+e" = "restart";
         "${modifier}+Shift+r" = "exec reboot";
-        "${modifier}+Escape" = "exec i3lock-color ${lockArgs}";
+        "${modifier}+Escape" = "exec ${lock}";
         "${modifier}+Ctrl+Escape" = "exec xfce4-session-logout -l";
         "${modifier}+Shift+Escape" = "exec shutdown now";
         "${modifier}+Shift+c" = "kill";
