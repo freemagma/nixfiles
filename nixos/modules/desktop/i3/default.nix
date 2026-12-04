@@ -3,6 +3,7 @@
 {
   services.displayManager.defaultSession = "xfce+i3";
   programs.i3lock.enable = true;
+  security.pam.services.i3lock.fprintAuth = false;
 
   services.xserver = {
     enable = true;
