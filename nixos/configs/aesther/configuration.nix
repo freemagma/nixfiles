@@ -20,9 +20,17 @@
   '';
   services.fwupd.enable = true;
   services.power-profiles-daemon.enable = true;
-  services.udev.extraRules = ''
-    SUBSYSTEM=="power_supply", KERNEL=="BAT0", ATTR{charge_control_end_threshold}="80"
-  '';
+  systemd.services.charge-threshold = {
+    wantedBy = [ "multi-user.target" ];
+    after = [ "upower.service" ];
+    wants = [ "upower.service" ];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      ${pkgs.systemd}/bin/busctl call org.freedesktop.UPower \
+        /org/freedesktop/UPower/devices/battery_BAT0 \
+        org.freedesktop.UPower.Device EnableChargeThreshold b true
+    '';
+  };
 
   services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
   systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
