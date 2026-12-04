@@ -181,6 +181,7 @@
   };
 
   xfconf.settings.xfce4-session = {
+    "general/LockCommand" = "loginctl lock-session";
     "sessions/Failsafe/Count" = 2;
     "sessions/Failsafe/Client0_Command" = [ "xfsettingsd" ];
     "sessions/Failsafe/Client0_Priority" = 20;
