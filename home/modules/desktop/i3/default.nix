@@ -96,7 +96,8 @@
         "${modifier}+Shift+e" = "reload";
         "${modifier}+Shift+Ctrl+e" = "restart";
         "${modifier}+Shift+r" = "exec reboot";
-        "${modifier}+Escape" = "exec xfce4-session-logout -l";
+        "${modifier}+Escape" = "exec i3lock -c 24273a";
+        "${modifier}+Ctrl+Escape" = "exec xfce4-session-logout -l";
         "${modifier}+Shift+Escape" = "exec shutdown now";
         "${modifier}+Shift+c" = "kill";
 

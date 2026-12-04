@@ -2,6 +2,7 @@
 
 {
   services.displayManager.defaultSession = "xfce+i3";
+  programs.i3lock.enable = true;
 
   services.xserver = {
     enable = true;
