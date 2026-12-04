@@ -9,6 +9,11 @@
     "/dev/disk/by-uuid/bbf5c190-8ca7-4824-bb9b-2cf4ea6f1211";
   boot.resumeDevice = "/dev/mapper/vg-swap";
 
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = "cgunn";
+  };
+
   services.fprintd.enable = true;
   services.fwupd.enable = true;
   services.power-profiles-daemon.enable = true;
