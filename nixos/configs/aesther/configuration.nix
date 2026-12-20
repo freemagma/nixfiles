@@ -23,7 +23,7 @@
   };
 
   services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
-  systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
+  systemd.sleep.settings.Sleep.HibernateDelaySec = "8h";
   home-manager.sharedModules = [{
     xfconf.settings.xfce4-power-manager = {
       "xfce4-power-manager/logind-handle-lid-switch" = true;
